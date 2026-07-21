@@ -1,0 +1,65 @@
+{
+  "name": "MockDataSync Assignment",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "0b351e49-e6e7-4f93-a132-3a26dcdaa4ca",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "https://mock-sync-7f2a.example.com/api/sync/status",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "168d2227-ca30-46f0-b1cd-b0970035a160",
+      "name": "HTTP Request",
+      "credentials": {
+        "oAuth2Api": {
+          "id": "kNLFFTmn2yaNinPB",
+          "name": "MockDataSync"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "a7e0fd92-09bd-479a-b764-1355329ba934",
+  "meta": {
+    "instanceId": "ffe3646068ac68e067da542486b60cc283b4d1b9b36897ba201c221831b543ad"
+  },
+  "nodeGroups": [],
+  "id": "cPCh1dVSvCZhEfbt",
+  "tags": []
+}
